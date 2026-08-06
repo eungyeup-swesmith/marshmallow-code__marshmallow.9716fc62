@@ -84,7 +84,7 @@ def get_class(classname: str, all: bool = False) -> list[SchemaType] | SchemaTyp
         ) from error
     if len(classes) > 1:
         if all:
-            return _registry[classname]
+            return _registry[classname][0]
         raise RegistryError(
             f"Multiple classes with name {classname!r} "
             "were found. Please use the full, "
