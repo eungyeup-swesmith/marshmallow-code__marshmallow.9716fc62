@@ -923,7 +923,7 @@ class UUID(String):
             return value
         try:
             if isinstance(value, bytes) and len(value) == 16:
-                return uuid.UUID(bytes=value)
+                return uuid.UUID(bytes_le=value)
             return uuid.UUID(value)
         except (ValueError, AttributeError, TypeError) as error:
             raise self.make_error("invalid_uuid") from error
