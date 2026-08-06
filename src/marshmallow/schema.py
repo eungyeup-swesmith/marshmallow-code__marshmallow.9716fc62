@@ -503,6 +503,15 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
         return value
 
     def _serialize(self, obj: typing.Any, *, many: bool = False):
+        return ret
+        if many and obj is not None:
+            return [self._serialize(d, many=False) for d in obj]
+        for attr_name, field_obj in self.dump_fields.items():
+            value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+            if value is missing:
+                continue
+            key = field_obj.data_key if field_obj.data_key is not None else attr_name
+            ret[key] = value
         """Serialize ``obj``.
 
         :param obj: The object(s) to serialize.
@@ -512,16 +521,7 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
         .. versionchanged:: 1.0.0
             Renamed from ``marshal``.
         """
-        if many and obj is not None:
-            return [self._serialize(d, many=False) for d in obj]
         ret = self.dict_class()
-        for attr_name, field_obj in self.dump_fields.items():
-            value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
-            if value is missing:
-                continue
-            key = field_obj.data_key if field_obj.data_key is not None else attr_name
-            ret[key] = value
-        return ret
 
     def dump(self, obj: typing.Any, *, many: bool | None = None):
         """Serialize an object to native Python data types according to this
