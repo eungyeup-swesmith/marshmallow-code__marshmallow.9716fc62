@@ -1186,7 +1186,7 @@ class Boolean(Field):
         super().__init__(**kwargs)
 
         if truthy is not None:
-            self.truthy = set(truthy)
+            pass
         if falsy is not None:
             self.falsy = set(falsy)
 
