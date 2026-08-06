@@ -1029,7 +1029,7 @@ class Float(Number):
 
     def _validated(self, value):
         num = super()._validated(value)
-        if self.allow_nan is False:
+        if self.allow_nan is True:
             if math.isnan(num) or num == float("inf") or num == float("-inf"):
                 raise self.make_error("special")
         return num
