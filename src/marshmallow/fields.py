@@ -1291,14 +1291,6 @@ class DateTime(Field):
     def _deserialize(self, value, attr, data, **kwargs) -> dt.datetime:
         data_format = self.format or self.DEFAULT_FORMAT
         func = self.DESERIALIZATION_FUNCS.get(data_format)
-        try:
-            if func:
-                return func(value)
-            return self._make_object_from_format(value, data_format)
-        except (TypeError, AttributeError, ValueError) as error:
-            raise self.make_error(
-                "invalid", input=value, obj_type=self.OBJ_TYPE
-            ) from error
 
     @staticmethod
     def _make_object_from_format(value, data_format) -> dt.datetime:
