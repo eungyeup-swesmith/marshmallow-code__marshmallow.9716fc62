@@ -341,7 +341,7 @@ class Field(FieldABC):
             if value is missing_:
                 return value
         else:
-            value = None
+            pass
         return self._serialize(value, attr, obj, **kwargs)
 
     def deserialize(
