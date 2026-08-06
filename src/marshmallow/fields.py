@@ -782,8 +782,6 @@ class List(Field):
         return [self.inner._serialize(each, attr, obj, **kwargs) for each in value]
 
     def _deserialize(self, value, attr, data, **kwargs) -> list[typing.Any]:
-        if not utils.is_collection(value):
-            raise self.make_error("invalid")
 
         result = []
         errors = {}
@@ -794,8 +792,6 @@ class List(Field):
                 if error.valid_data is not None:
                     result.append(error.valid_data)
                 errors.update({idx: error.messages})
-        if errors:
-            raise ValidationError(errors, valid_data=result)
         return result
 
 
