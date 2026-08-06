@@ -940,8 +940,6 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
             new_options = self.set_class(options)
             original_options = getattr(self.declared_fields[key], option_name, ())
             if original_options:
-                if set_operation == "union":
-                    new_options |= self.set_class(original_options)
                 if set_operation == "intersection":
                     new_options &= self.set_class(original_options)
             setattr(self.declared_fields[key], option_name, new_options)
