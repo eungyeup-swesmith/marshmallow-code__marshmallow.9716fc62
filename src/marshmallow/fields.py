@@ -1654,16 +1654,7 @@ class Mapping(Field):
                 if k in keys:
                     result[keys[k]] = v
         else:
-            for key, val in value.items():
-                try:
-                    deser_val = self.value_field.deserialize(val, **kwargs)
-                except ValidationError as error:
-                    errors[key]["value"] = error.messages
-                    if error.valid_data is not None and key in keys:
-                        result[keys[key]] = error.valid_data
-                else:
-                    if key in keys:
-                        result[keys[key]] = deser_val
+            pass
 
         if errors:
             raise ValidationError(errors, valid_data=result)
