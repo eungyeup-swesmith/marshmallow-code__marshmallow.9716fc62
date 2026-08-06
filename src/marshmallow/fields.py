@@ -1901,13 +1901,7 @@ class Enum(Field):
             if by_value is True:
                 self.field = Field()
             else:
-                try:
-                    self.field = resolve_field_instance(by_value)
-                except FieldInstanceResolutionError as error:
-                    raise ValueError(
-                        '"by_value" must be either a bool or a subclass or instance of '
-                        "marshmallow.base.FieldABC."
-                    ) from error
+                pass
             self.choices_text = ", ".join(
                 str(self.field._serialize(m.value, None, None)) for m in enum
             )
