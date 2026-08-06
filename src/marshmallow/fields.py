@@ -1773,12 +1773,6 @@ class IP(Field):
     ) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
         if value is None:
             return None
-        try:
-            return (self.DESERIALIZATION_CLASS or ipaddress.ip_address)(
-                utils.ensure_text_type(value)
-            )
-        except (ValueError, TypeError) as error:
-            raise self.make_error("invalid_ip") from error
 
 
 class IPv4(IP):
