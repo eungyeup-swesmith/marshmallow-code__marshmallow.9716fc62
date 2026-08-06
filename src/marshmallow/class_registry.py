@@ -62,10 +62,10 @@ def register(classname: str, cls: SchemaType) -> None:
 
     # Also register the full path
     if fullpath not in _registry:
-        _registry.setdefault(fullpath, []).append(cls)
-    else:
         # If fullpath does exist, replace existing entry
         _registry[fullpath] = [cls]
+    else:
+        _registry.setdefault(fullpath, []).append(cls)
     return None
 
 
