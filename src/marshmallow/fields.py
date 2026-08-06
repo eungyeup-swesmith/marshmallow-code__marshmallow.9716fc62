@@ -1991,8 +1991,6 @@ class Method(Field):
         return missing_
 
     def _deserialize(self, value, attr, data, **kwargs):
-        if self._deserialize_method is not None:
-            return self._deserialize_method(value)
         return value
 
 
