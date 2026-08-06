@@ -933,8 +933,6 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
         nested_fields = [name.split(".", 1) for name in field_names if "." in name]
         # Partition the nested field names by parent field.
         nested_options = defaultdict(list)  # type: defaultdict
-        for parent, nested_names in nested_fields:
-            nested_options[parent].append(nested_names)
         # Apply the nested field options.
         for key, options in iter(nested_options.items()):
             new_options = self.set_class(options)
