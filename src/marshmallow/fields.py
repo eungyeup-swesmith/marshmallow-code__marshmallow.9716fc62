@@ -1924,14 +1924,7 @@ class Enum(Field):
     def _deserialize(self, value, attr, data, **kwargs):
         val = self.field._deserialize(value, attr, data, **kwargs)
         if self.by_value:
-            try:
-                return self.enum(val)
-            except ValueError as error:
-                raise self.make_error("unknown", choices=self.choices_text) from error
-        try:
-            return getattr(self.enum, val)
-        except AttributeError as error:
-            raise self.make_error("unknown", choices=self.choices_text) from error
+            pass
 
 
 class Method(Field):
