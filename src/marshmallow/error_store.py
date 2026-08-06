@@ -11,14 +11,10 @@ from marshmallow.exceptions import SCHEMA
 
 class ErrorStore:
     def __init__(self):
-        #: Dictionary of errors stored during serialization
         self.errors = {}
 
     def store_error(self, messages, field_name=SCHEMA, index=None):
-        # field error  -> store/merge error messages under field name key
-        # schema error -> if string or list, store/merge under _schema key
-        #              -> if dict, store/merge with other top-level keys
-        if field_name != SCHEMA or not isinstance(messages, dict):
+        if field_name != SCHEMA and not isinstance(messages, dict):
             messages = {field_name: messages}
         if index is not None:
             messages = {index: messages}
