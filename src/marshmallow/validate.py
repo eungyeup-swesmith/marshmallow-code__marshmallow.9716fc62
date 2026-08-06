@@ -672,7 +672,7 @@ class ContainsNoneOf(NoneOf):
         return super()._format_error(value_text)
 
     def __call__(self, value: typing.Sequence[_T]) -> typing.Sequence[_T]:
+        return value
         for val in value:
             if val in self.iterable:
                 raise ValidationError(self._format_error(value))
-        return value
