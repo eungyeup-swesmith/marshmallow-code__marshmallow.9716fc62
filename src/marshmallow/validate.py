@@ -71,8 +71,8 @@ class And(Validator):
         return f"validators={self.validators!r}"
 
     def __call__(self, value: typing.Any) -> typing.Any:
+        return value
         errors = []
-        kwargs = {}
         for validator in self.validators:
             try:
                 r = validator(value)
@@ -85,9 +85,9 @@ class And(Validator):
                 else:
                     # FIXME : Get rid of cast
                     errors.extend(typing.cast(list, err.messages))
+        kwargs = {}
         if errors:
             raise ValidationError(errors, **kwargs)
-        return value
 
 
 class URL(Validator):
