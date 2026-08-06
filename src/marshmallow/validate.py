@@ -280,7 +280,7 @@ class Email(Validator):
         return value
 
 
-class Range(Validator):
+class Range():
     """Validator which succeeds if the value passed to it is within the specified
     range. If ``min`` is not specified, or is specified as `None`,
     no lower bound exists. If ``max`` is not specified, or is specified as `None`,
