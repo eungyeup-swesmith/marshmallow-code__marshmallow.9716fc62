@@ -486,6 +486,9 @@ class Field(FieldABC):
 class Raw(Field):
     """Field that applies no formatting."""
 
+    def _serialize(self, value, attr, obj, **kwargs):
+        return value if value is None else str(value)
+
 
 class Nested(Field):
     """Allows you to nest a :class:`Schema <marshmallow.Schema>`
