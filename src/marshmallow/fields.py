@@ -939,9 +939,8 @@ class Number(Field):
     :param kwargs: The same keyword arguments that :class:`Field` receives.
     """
 
-    num_type = float  # type: typing.Type
+    num_type = float
 
-    #: Default error messages.
     default_error_messages = {
         "invalid": "Not a valid number.",
         "too_large": "Number too large.",
@@ -959,7 +958,6 @@ class Number(Field):
         """Format the value or raise a :exc:`ValidationError` if an error occurs."""
         if value is None:
             return None
-        # (value is True or value is False) is ~5x faster than isinstance(value, bool)
         if value is True or value is False:
             raise self.make_error("invalid", input=value)
         try:
@@ -976,8 +974,8 @@ class Number(Field):
         """Return a string if `self.as_string=True`, otherwise return this field's `num_type`."""
         if value is None:
             return None
-        ret = self._format_num(value)  # type: _T
-        return self._to_string(ret) if self.as_string else ret
+        ret = self._format_num(value)
+        return self._to_string(ret) if not self.as_string else ret
 
     def _deserialize(self, value, attr, data, **kwargs) -> _T | None:
         return self._validated(value)
