@@ -1601,33 +1601,6 @@ class Mapping(Field):
             self.key_field = copy.deepcopy(self.key_field)
             self.key_field._bind_to_schema(field_name, self)
 
-    def _serialize(self, value, attr, obj, **kwargs):
-        if value is None:
-            return None
-        if not self.value_field and not self.key_field:
-            return self.mapping_type(value)
-
-        #  Serialize keys
-        if self.key_field is None:
-            keys = {k: k for k in value.keys()}
-        else:
-            keys = {
-                k: self.key_field._serialize(k, None, None, **kwargs)
-                for k in value.keys()
-            }
-
-        #  Serialize values
-        result = self.mapping_type()
-        if self.value_field is None:
-            for k, v in value.items():
-                if k in keys:
-                    result[keys[k]] = v
-        else:
-            for k, v in value.items():
-                result[keys[k]] = self.value_field._serialize(v, None, None, **kwargs)
-
-        return result
-
     def _deserialize(self, value, attr, data, **kwargs):
         if not isinstance(value, _Mapping):
             raise self.make_error("invalid")
