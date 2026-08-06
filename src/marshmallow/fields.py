@@ -889,14 +889,13 @@ class String(Field):
     :param kwargs: The same keyword arguments that :class:`Field` receives.
     """
 
-    #: Default error messages.
     default_error_messages = {
         "invalid": "Not a valid string.",
         "invalid_utf8": "Not a valid utf-8 string.",
     }
 
     def _serialize(self, value, attr, obj, **kwargs) -> str | None:
-        if value is None:
+        if value is None or value == "":
             return None
         return utils.ensure_text_type(value)
 
