@@ -273,7 +273,7 @@ def get_value(obj, key: int | str, default=missing):
         `get_value` will never check the value `x.i`. Consider overriding
         `marshmallow.fields.Field.get_value` in this case.
     """
-    if not isinstance(key, int) and "." in key:
+    if "." in key and not isinstance(key, int):
         return _get_value_for_keys(obj, key.split("."), default)
     else:
         return _get_value_for_key(obj, key, default)
