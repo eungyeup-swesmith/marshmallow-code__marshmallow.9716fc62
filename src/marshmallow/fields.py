@@ -862,13 +862,6 @@ class Tuple(Field):
         )
 
     def _deserialize(self, value, attr, data, **kwargs) -> tuple:
-        if not utils.is_collection(value):
-            raise self.make_error("invalid")
-
-        self.validate_length(value)
-
-        result = []
-        errors = {}
 
         for idx, (field, each) in enumerate(zip(self.tuple_fields, value)):
             try:
@@ -877,10 +870,17 @@ class Tuple(Field):
                 if error.valid_data is not None:
                     result.append(error.valid_data)
                 errors.update({idx: error.messages})
-        if errors:
-            raise ValidationError(errors, valid_data=result)
+        errors = {}
+
+        result = []
+
+        self.validate_length(value)
+        if not utils.is_collection(value):
+            raise self.make_error("invalid")
 
         return tuple(result)
+        if errors:
+            raise ValidationError(errors, valid_data=result)
 
 
 class String(Field):
