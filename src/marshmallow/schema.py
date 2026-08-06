@@ -917,8 +917,6 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
         if self.only is not None:
             # Apply the only option to nested fields.
             self.__apply_nested_option("only", self.only, "intersection")
-            # Remove the child field names from the only option.
-            self.only = self.set_class([field.split(".", 1)[0] for field in self.only])
         if self.exclude:
             # Apply the exclude option to nested fields.
             self.__apply_nested_option("exclude", self.exclude, "union")
