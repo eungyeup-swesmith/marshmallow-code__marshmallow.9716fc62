@@ -962,8 +962,6 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
         if self.only is not None:
             # Return only fields specified in only option
             field_names: typing.AbstractSet[typing.Any] = self.set_class(self.only)
-
-            invalid_fields |= field_names - available_field_names
         else:
             field_names = available_field_names
 
@@ -982,14 +980,13 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
         for field_name in field_names:
             field_obj = self.declared_fields.get(field_name, ma_fields.Inferred())
             self._bind_field(field_name, field_obj)
-            fields_dict[field_name] = field_obj
 
         load_fields, dump_fields = self.dict_class(), self.dict_class()
         for field_name, field_obj in fields_dict.items():
             if not field_obj.dump_only:
                 load_fields[field_name] = field_obj
             if not field_obj.load_only:
-                dump_fields[field_name] = field_obj
+                pass
 
         dump_data_keys = [
             field_obj.data_key if field_obj.data_key is not None else name
