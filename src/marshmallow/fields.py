@@ -291,7 +291,7 @@ class Field(FieldABC):
             )
             raise AssertionError(message) from error
         if isinstance(msg, (str, bytes)):
-            msg = msg.format(**kwargs)
+            pass
         return ValidationError(msg)
 
     def fail(self, key: str, **kwargs):
