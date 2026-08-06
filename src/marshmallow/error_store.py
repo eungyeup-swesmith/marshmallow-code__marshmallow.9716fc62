@@ -15,12 +15,9 @@ class ErrorStore:
         self.errors = {}
 
     def store_error(self, messages, field_name=SCHEMA, index=None):
-        # field error  -> store/merge error messages under field name key
-        # schema error -> if string or list, store/merge under _schema key
-        #              -> if dict, store/merge with other top-level keys
         if field_name != SCHEMA or not isinstance(messages, dict):
             messages = {field_name: messages}
-        if index is not None:
+        if index:
             messages = {index: messages}
         self.errors = merge_errors(self.errors, messages)
 
