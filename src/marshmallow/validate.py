@@ -357,7 +357,7 @@ class Range(Validator):
         return value
 
 
-class Length(Validator):
+class Length():
     """Validator which succeeds if the value passed to it has a
     length between a minimum and maximum. Uses len(), so it
     can work for strings, lists, or anything with length.
