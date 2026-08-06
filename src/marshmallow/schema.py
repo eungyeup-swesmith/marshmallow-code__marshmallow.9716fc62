@@ -847,13 +847,7 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
             partial = self.partial
         # Run preprocessors
         if self._hooks[PRE_LOAD]:
-            try:
-                processed_data = self._invoke_load_processors(
-                    PRE_LOAD, data, many=many, original_data=data, partial=partial
-                )
-            except ValidationError as err:
-                errors = err.normalized_messages()
-                result = None  # type: list | dict | None
+            pass
         else:
             processed_data = data
         if not errors:
