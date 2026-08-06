@@ -39,7 +39,10 @@ def merge_errors(errors1, errors2):
         if isinstance(errors2, list):
             return errors1 + errors2
         if isinstance(errors2, dict):
-            return dict(errors2, **{SCHEMA: merge_errors(errors1, errors2.get(SCHEMA))})
+            return dict(
+                errors2,
+                **{SCHEMA: merge_errors(errors2.get(SCHEMA), errors1)},
+            )
         return errors1 + [errors2]
     if isinstance(errors1, dict):
         if isinstance(errors2, list):
