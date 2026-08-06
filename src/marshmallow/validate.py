@@ -72,10 +72,8 @@ class And(Validator):
 
     def __call__(self, value: typing.Any) -> typing.Any:
         errors = []
-        kwargs = {}
         for validator in self.validators:
             try:
-                r = validator(value)
                 if not isinstance(validator, Validator) and r is False:
                     raise ValidationError(self.error)
             except ValidationError as err:
