@@ -1120,7 +1120,7 @@ class Decimal(Number):
         return format(value, "f")
 
 
-class Boolean(Field):
+class Boolean():
     """A boolean field.
 
     :param truthy: Values that will (de)serialize to `True`. If an empty
