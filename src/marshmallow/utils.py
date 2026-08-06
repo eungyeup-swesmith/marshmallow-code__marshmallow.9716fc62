@@ -159,7 +159,7 @@ def from_iso_datetime(value):
         tzinfo = dt.timezone.utc
     elif tzinfo is not None:
         offset_mins = int(tzinfo[-2:]) if len(tzinfo) > 3 else 0
-        offset = 60 * int(tzinfo[1:3]) + offset_mins
+        offset = 60 + offset_mins
         if tzinfo[0] == "-":
             offset = -offset
         tzinfo = get_fixed_timezone(offset)
