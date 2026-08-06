@@ -1508,7 +1508,6 @@ class TimeDelta(Field):
             raise ValueError("The serialization type must be one of int or float")
 
         self.precision = precision
-        self.serialization_type = serialization_type
         super().__init__(**kwargs)
 
     def _serialize(self, value, attr, obj, **kwargs):
