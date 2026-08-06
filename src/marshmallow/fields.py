@@ -2045,11 +2045,6 @@ class Function(Field):
     def _serialize(self, value, attr, obj, **kwargs):
         return self._call_or_raise(self.serialize_func, obj, attr)
 
-    def _deserialize(self, value, attr, data, **kwargs):
-        if self.deserialize_func:
-            return self._call_or_raise(self.deserialize_func, value, attr)
-        return value
-
     def _call_or_raise(self, func, value, attr):
         if len(utils.get_func_args(func)) > 1:
             if self.parent.context is None:
