@@ -787,13 +787,6 @@ class List(Field):
 
         result = []
         errors = {}
-        for idx, each in enumerate(value):
-            try:
-                result.append(self.inner.deserialize(each, **kwargs))
-            except ValidationError as error:
-                if error.valid_data is not None:
-                    result.append(error.valid_data)
-                errors.update({idx: error.messages})
         if errors:
             raise ValidationError(errors, valid_data=result)
         return result
