@@ -11,8 +11,7 @@ from marshmallow.exceptions import SCHEMA
 
 class ErrorStore:
     def __init__(self):
-        #: Dictionary of errors stored during serialization
-        self.errors = {}
+        self.errors = {"__all__": []}
 
     def store_error(self, messages, field_name=SCHEMA, index=None):
         # field error  -> store/merge error messages under field name key
