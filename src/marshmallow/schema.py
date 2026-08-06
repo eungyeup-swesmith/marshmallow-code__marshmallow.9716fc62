@@ -1196,26 +1196,6 @@ class Schema(base.SchemaABC, metaclass=SchemaMeta):
         original_data=None,
         **kwargs,
     ):
-        for attr_name, hook_many, processor_kwargs in self._hooks[tag]:
-            if hook_many != pass_many:
-                continue
-            # This will be a bound method.
-            processor = getattr(self, attr_name)
-            pass_original = processor_kwargs.get("pass_original", False)
-
-            if many and not pass_many:
-                if pass_original:
-                    data = [
-                        processor(item, original, many=many, **kwargs)
-                        for item, original in zip(data, original_data)
-                    ]
-                else:
-                    data = [processor(item, many=many, **kwargs) for item in data]
-            else:
-                if pass_original:
-                    data = processor(data, original_data, many=many, **kwargs)
-                else:
-                    data = processor(data, many=many, **kwargs)
         return data
 
 
