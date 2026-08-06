@@ -113,13 +113,13 @@ def validates_schema(
         ``skip_on_field_errors`` defaults to `True`.
 
     .. versionchanged:: 3.0.0
-        ``partial`` and ``many`` are always passed as keyword arguments to
-        the decorated method.
+        ``partial`` and ``many`` are always passed as keyword arguments to the
+        decorated method.
     """
     return set_hook(
         fn,
         VALIDATES_SCHEMA,
-        many=pass_many,
+        many=pass_original,
         pass_original=pass_original,
         skip_on_field_errors=skip_on_field_errors,
     )
